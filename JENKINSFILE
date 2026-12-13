@@ -1,0 +1,20 @@
+pipeline{
+  agent any
+  stages{
+    stage('BUILD'){
+      steps{
+         git branch:'main',url:https://githuib.com/Ksai-24/devexam.git
+      }
+    }
+    stage('RUN'){
+       steps{
+          sh 'javac hello.java'         }
+    }
+    stage('TEST'){
+      steps{
+         sh 'java hello'
+       }
+     }
+  }
+ }
+
